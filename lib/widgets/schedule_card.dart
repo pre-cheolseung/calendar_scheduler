@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:calendar_scheduler/consts/colors.dart';
 
+// 시간을 표현하는 위젯
 class _Time extends StatelessWidget {
   final int startTime;   // 시작 시간
   final int endTime;   // 종료 시간
@@ -36,6 +37,26 @@ class _Time extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+// 렌더링하는 위젯
+class _Content extends StatelessWidget {
+  final String content;
+
+  const _Content({
+    Key? key,
+
+    required this.content,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Text(
+        content,
+      ),
     );
   }
 }
