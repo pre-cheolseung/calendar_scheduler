@@ -11,7 +11,7 @@ class TodayBanner extends StatelessWidget {
     Key? key,
 
     required this.selectedDate,
-    required this.count
+    required this.count,
   }) : super(key: key);
 
   @override
