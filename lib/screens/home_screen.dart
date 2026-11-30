@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:calendar_scheduler/widgets/main_calendar.dart';
 import 'package:calendar_scheduler/widgets/schedule_card.dart';
+import 'package:calendar_scheduler/widgets/today_banner.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,10 +29,19 @@ class _HomeScreenState extends State<HomeScreen> {
         // 달력과 리스트를 세로로 배치
         child: Column(
           children: [
+            // 달력 위젯
             MainCalendar(
               selectedDate: selectedDate,   // 선택된 날짜를 전달
               onDaySelected: onDaySelected,   // 날짜가 선택될 때마다 실행할 함수
-            ),   // 달력 위젯
+            ),
+            SizedBox(height: 8.0),
+            // 선택 날짜와 해당되는 일정을 보여주는 위젯
+            TodayBanner(
+              selectedDate: selectedDate,
+              count: 0,
+            ),
+            SizedBox(height: 8.0),
+            // 일정 위젯
             ScheduleCard(
               startTime: 12,
               endTime: 14,

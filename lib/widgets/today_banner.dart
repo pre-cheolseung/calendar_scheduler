@@ -37,7 +37,7 @@ class TodayBanner extends StatelessWidget {
               style: textStyle,
             ),
             Text(
-              '$count개',   // 일정 개수 표시
+              'Number of schedules : $count',   // 일정 개수 표시
               style: textStyle,
             ),
           ],
