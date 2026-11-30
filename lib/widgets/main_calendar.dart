@@ -8,7 +8,7 @@ class MainCalendar extends StatelessWidget {
   final DateTime selectedDate;   // 선택된 날짜
   final OnDaySelected onDaySelected;   // 날짜 선택 시 실행할 함수
 
-  MainCalendar({
+  const MainCalendar({
     required this.selectedDate,
     required this.onDaySelected,
   });
