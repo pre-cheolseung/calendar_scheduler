@@ -4,6 +4,7 @@ import 'package:calendar_scheduler/consts/colors.dart';
 
 import 'package:table_calendar/table_calendar.dart';
 
+// 달력 위젯
 class MainCalendar extends StatelessWidget {
   final DateTime selectedDate;   // 선택된 날짜
   final OnDaySelected onDaySelected;   // 날짜 선택 시 실행할 함수

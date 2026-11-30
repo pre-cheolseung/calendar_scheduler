@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:calendar_scheduler/consts/colors.dart';
 
+// 일정 위젯
 class ScheduleCard extends StatelessWidget {
   final int startTime;
   final int endTime;

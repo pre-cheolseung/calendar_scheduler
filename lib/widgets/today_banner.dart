@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:calendar_scheduler/consts/colors.dart';
 import 'package:calendar_scheduler/utils/date_formatter.dart';
 
+// 선택 날짜와 해당되는 일정을 보여주는 위젯
 class TodayBanner extends StatelessWidget {
   final DateTime selectedDate;   // 선택된 날짜
   final int count;   // 일정 개수
