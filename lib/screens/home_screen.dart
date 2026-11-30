@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'package:calendar_scheduler/widgets/main_calendar.dart';
+import 'package:calendar_scheduler/widgets/schedule_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  // State<HomeScreen> createState() => _HomeScreenState();
+  State<HomeScreen> createState() {
+    return _HomeScreenState();
+  }
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -25,9 +29,14 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             MainCalendar(
-              onDaySelected: onDaySelected,   // 날짜가 선택될 때마다 실행할 함수
               selectedDate: selectedDate,   // 선택된 날짜를 전달
+              onDaySelected: onDaySelected,   // 날짜가 선택될 때마다 실행할 함수
             ),   // 달력 위젯
+            ScheduleCard(
+              startTime: 12,
+              endTime: 14,
+              content: 'Studying programming',
+            ),
           ],
         ),
       ),

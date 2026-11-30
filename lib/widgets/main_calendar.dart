@@ -5,12 +5,12 @@ import 'package:calendar_scheduler/consts/colors.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class MainCalendar extends StatelessWidget {
-  final OnDaySelected onDaySelected;   // 날짜 선택 시 실행할 함수
   final DateTime selectedDate;   // 선택된 날짜
+  final OnDaySelected onDaySelected;   // 날짜 선택 시 실행할 함수
 
   MainCalendar({
-    required this.onDaySelected,
     required this.selectedDate,
+    required this.onDaySelected,
   });
 
   @override
