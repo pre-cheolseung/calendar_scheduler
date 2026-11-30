@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:calendar_scheduler/consts/colors.dart';
 import 'package:calendar_scheduler/widgets/main_calendar.dart';
+import 'package:calendar_scheduler/widgets/schedule_bottom_sheet.dart';
 import 'package:calendar_scheduler/widgets/schedule_card.dart';
 import 'package:calendar_scheduler/widgets/today_banner.dart';
 
@@ -24,6 +26,22 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // 새 일정 버튼
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: PRIMARY_COLOR,
+        onPressed: () {
+          // BottomSheet 열기
+          showModalBottomSheet(
+            context: context,
+            isDismissible: true,   // 배경을 탭 했을 때 BottomSheet 닫기
+            builder: (_) => ScheduleBottomSheet(),
+          );
+        },
+        child: Icon(
+          Icons.add,
+          color: Colors.white,
+        ),
+      ),
       // 시스템 UI 피해서 UI 구현
       body: SafeArea(
         // 달력과 리스트를 세로로 배치
