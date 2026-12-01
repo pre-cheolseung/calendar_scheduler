@@ -21,10 +21,10 @@ An app for saving and viewing schedules by date and time.
 - MediaQuery
 - SQLite
 - Drift
+- Code Generation
 
 - REST API
 - Dio
-- Code Generation
 
 ## Additional Components
 

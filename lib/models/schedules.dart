@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-class Schedule extends Table {
+class Schedules extends Table {
   IntColumn get id => integer().autoIncrement()();   // PRIMARY KEY, 정수 열
   DateTimeColumn get date => dateTime()();   // 일정 날짜, 날짜 열
   IntColumn get startTime => integer()();   // 시작 시간, 정수 열
