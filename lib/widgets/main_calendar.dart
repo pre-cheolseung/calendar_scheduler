@@ -16,10 +16,12 @@ class MainCalendar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 반복되는 박스 스타일
     final defaultBoxDecoration = BoxDecoration(
       borderRadius: BorderRadius.circular(6.0),
       color: LIGHT_GREY_COLOR,
     );
+    // 반복되는 글꼴 스타일
     final defaultTextStyle = TextStyle(
       color: DARK_GREY_COLOR,
       fontWeight: FontWeight.w600,
