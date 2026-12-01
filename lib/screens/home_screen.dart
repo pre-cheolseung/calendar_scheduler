@@ -81,16 +81,44 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemBuilder: (context, index) {
                       final schedule = snapshot.data![index];   // 현재 index에 해당되는 일정
                       // 좌우로 패딩을 추가해서 UI 개선
-                      return Padding(
-                        padding: const EdgeInsets.only(
-                          bottom: 8.0,
-                          left: 8.0,
-                          right: 8.0,
+                      return Dismissible(
+                        key: ObjectKey(schedule.id),   // 유니크한 키 값
+                        direction: DismissDirection.endToStart,   // 밀기 방향 (오른쪽에서 왼쪽)
+                        // 밀었을 때 실행할 함수
+                        onDismissed: (DismissDirection direction) {
+                          GetIt.I<LocalDatabase>().removeSchedule(schedule.id);
+                        },
+                        // 밀었을 때 뒤편에 보이는 빨간색 삭제 배경
+                        background: Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: 8.0,
+                            left: 8.0,
+                            right: 8.0,
+                          ),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.redAccent,
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                            alignment: Alignment.centerRight,
+                            padding: const EdgeInsets.only(right: 20.0),
+                            child: const Icon(
+                              Icons.delete,
+                              color: Colors.white,
+                            ),
+                          ),
                         ),
-                        child: ScheduleCard(
-                          startTime: schedule.startTime,
-                          endTime: schedule.endTime,
-                          content: schedule.content,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: 8.0,
+                            left: 8.0,
+                            right: 8.0,
+                          ),
+                          child: ScheduleCard(
+                            startTime: schedule.startTime,
+                            endTime: schedule.endTime,
+                            content: schedule.content,
+                          ),
                         ),
                       );
                     },
