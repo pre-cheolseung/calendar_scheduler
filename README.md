@@ -8,6 +8,7 @@ An app for saving and viewing schedules by date and time.
 ## Preparation
 
 - Table Calendar plugin
+- SQL, SQLite and Drift plugin
 
 ## Key Components
 
@@ -18,11 +19,11 @@ An app for saving and viewing schedules by date and time.
 - ModalBottomSheet
 - TextFormField
 - MediaQuery
+- SQLite
+- Drift
 
 - REST API
 - Dio
-- SQLite
-- Drift
 - Code Generation
 
 ## Additional Components
