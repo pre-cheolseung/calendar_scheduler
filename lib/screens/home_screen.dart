@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:calendar_scheduler/consts/colors.dart';
+import 'package:calendar_scheduler/database/drift_database.dart';
 import 'package:calendar_scheduler/widgets/main_calendar.dart';
 import 'package:calendar_scheduler/widgets/schedule_bottom_sheet.dart';
 import 'package:calendar_scheduler/widgets/schedule_card.dart';
 import 'package:calendar_scheduler/widgets/today_banner.dart';
+
+import 'package:get_it/get_it.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -62,13 +65,37 @@ class _HomeScreenState extends State<HomeScreen> {
               count: 0,
             ),
             const SizedBox(height: 8.0),
-            // 일정 위젯
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.0),   // 일정 위젯 좌우에 여백 추가
-              child: ScheduleCard(
-                startTime: 12,
-                endTime: 14,
-                content: 'Studying programming',
+            // 남은 공간을 모두 차지해서 보여주는 일정 위젯
+            Expanded(
+              // 일정 정보가 Stream으로 제공되기 때문에 StreamBuilder 사용
+              child: StreamBuilder<List<Schedule>>(
+                stream: GetIt.I<LocalDatabase>().watchSchedules(selectedDate),
+                builder: (context, snapshot) {
+                  // 데이터가 없을 경우
+                  if (!snapshot.hasData) {
+                    return Container();
+                  }
+                  // 화면에 보이는 값들만 렌더링하는 리스트
+                  return ListView.builder(
+                    itemCount: snapshot.data!.length,   // 리스트에 입력할 값들의 개수
+                    itemBuilder: (context, index) {
+                      final schedule = snapshot.data![index];   // 현재 index에 해당되는 일정
+                      // 좌우로 패딩을 추가해서 UI 개선
+                      return Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: 8.0,
+                          left: 8.0,
+                          right: 8.0,
+                        ),
+                        child: ScheduleCard(
+                          startTime: schedule.startTime,
+                          endTime: schedule.endTime,
+                          content: schedule.content,
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
             ),
           ],

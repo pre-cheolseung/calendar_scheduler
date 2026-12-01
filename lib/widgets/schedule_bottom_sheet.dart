@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:calendar_scheduler/consts/colors.dart';
+import 'package:calendar_scheduler/database/drift_database.dart';
 import 'package:calendar_scheduler/widgets/custom_text_field.dart';
 
 // material.dart 패키지의 Column 클래스와 중복되므로 drift.dart 패키지에서는 Column 클래스 숨김
 import 'package:drift/drift.dart' hide Column;
 import 'package:get_it/get_it.dart';
-import 'package:calendar_scheduler/database/drift_database.dart';
 
 // 일정 BottomSheet
 class ScheduleBottomSheet extends StatefulWidget {
