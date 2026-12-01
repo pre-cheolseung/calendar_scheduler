@@ -17,9 +17,17 @@ part 'drift_database.g.dart';   // Code Generation으로 생성될 파일
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());   // 필수 생성자
 
-  // 데이터 조회 및 변화 감지
+  // 데이터 조회, 변화 감지 및 시간순 정렬
   Stream<List<Schedule>> watchSchedules(DateTime date) =>
-    (select(schedules)..where((tbl) => tbl.date.equals(date))).watch();
+    (select(schedules)
+      ..where((tbl) => tbl.date.equals(date))
+      ..orderBy([
+        // 1순위 : 시작 시간 빠른 순(오름차순) 정렬
+        (tbl) => OrderingTerm.asc(tbl.startTime),
+        // 2순위 : 시작 시간이 같다면 종료 시간 빠른 순 정렬
+        (tbl) => OrderingTerm.asc(tbl.endTime),
+      ]))
+    .watch();
 
   // 일정 생성
   Future<int> createSchedule(SchedulesCompanion data) =>

@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Colors.redAccent,
+                              color: const Color(0xFFFF3B30),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             alignment: Alignment.centerRight,
