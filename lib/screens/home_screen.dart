@@ -35,7 +35,9 @@ class _HomeScreenState extends State<HomeScreen> {
             context: context,
             isDismissible: true,   // 배경을 탭 했을 때 BottomSheet 닫기
             isScrollControlled: true,   // BottomSheet의 높이를 화면의 최대 높이로 정의하고 스크롤 가능하게 변경
-            builder: (_) => ScheduleBottomSheet(),
+            builder: (_) => ScheduleBottomSheet(
+              selectedDate: selectedDate,   // 선택된 날짜를 전달
+            ),
           );
         },
         child: Icon(

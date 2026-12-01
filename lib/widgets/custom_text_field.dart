@@ -11,14 +11,14 @@ class CustomTextField extends StatelessWidget {
   final String? initialValue;   // 수정 시 기존 값을 불러오기 위한 초깃값
 
   const CustomTextField({
-    Key? key,
+    super.key,
 
     required this.label,
     required this.isTime,
     required this.onSaved,
     required this.validator,
     this.initialValue,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +46,8 @@ class CustomTextField extends StatelessWidget {
         Expanded(
           flex: isTime ? 0 : 1,
           child: TextFormField(
-            onSaved: onSaved,
-            validator: validator,
+            onSaved: onSaved,   // 폼 저장 시 실행할 함수
+            validator: validator,   // 폼 검증 시 실행할 함수
             initialValue: initialValue,
             cursorColor: PRIMARY_COLOR,   // 커서도 메인 컬러로 통일
             expands: !isTime,
