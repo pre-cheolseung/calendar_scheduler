@@ -38,12 +38,12 @@ class ScheduleCard extends StatelessWidget {
                 startTime: startTime,
                 endTime: endTime
               ),
-              SizedBox(width: 16.0),
+              const SizedBox(width: 16.0),
               // 일정 내용을 보여주는 위젯
               _Content(
                 content: content,
               ),
-              SizedBox(width: 16.0),
+              const SizedBox(width: 16.0),
             ],
           ),
         ),

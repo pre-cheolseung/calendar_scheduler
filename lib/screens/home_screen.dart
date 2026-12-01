@@ -52,13 +52,13 @@ class _HomeScreenState extends State<HomeScreen> {
               selectedDate: selectedDate,   // 선택된 날짜를 전달
               onDaySelected: onDaySelected,   // 날짜가 선택될 때마다 실행할 함수
             ),
-            SizedBox(height: 8.0),
+            const SizedBox(height: 8.0),
             // 선택 날짜와 해당되는 일정을 보여주는 위젯
             TodayBanner(
               selectedDate: selectedDate,
               count: 0,
             ),
-            SizedBox(height: 8.0),
+            const SizedBox(height: 8.0),
             // 일정 위젯
             ScheduleCard(
               startTime: 12,
