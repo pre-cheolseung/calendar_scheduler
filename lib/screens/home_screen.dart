@@ -61,10 +61,13 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 8.0),
             // 일정 위젯
-            ScheduleCard(
-              startTime: 12,
-              endTime: 14,
-              content: 'Studying programming',
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8.0),   // 일정 위젯 좌우에 여백 추가
+              child: ScheduleCard(
+                startTime: 12,
+                endTime: 14,
+                content: 'Studying programming',
+              ),
             ),
           ],
         ),
