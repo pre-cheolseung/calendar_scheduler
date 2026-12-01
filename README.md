@@ -9,6 +9,8 @@ An app for saving and viewing schedules by date and time.
 
 - Table Calendar plugin
 - SQL, SQLite and Drift plugin
+- State management
+- Cache and positive response
 
 ## Key Components
 
@@ -20,9 +22,11 @@ An app for saving and viewing schedules by date and time.
 - TextFormField
 - MediaQuery
 - SQLite
+  - Basic SQL commands
 - Drift
 - Code Generation
-
+- StreamBuilder
+- ListView
 - REST API
 - Dio
 
@@ -49,14 +53,16 @@ An app for saving and viewing schedules by date and time.
 
 - Click the Add Schedule button to open a new schedule form
 - Create a new event by entering event information in the new form
-- Tap a date to view the schedule for that specific day
-- Check how many events are available on the selected date
-- Schedules can be stored in an SQLite database or on a server
+- Store the schedule in an SQLite database or on a server
+- Tap a date to view the events for that specific date
+- Check how many events are on the selected dates
+- Swipe the schedule from right to left to delete
 
 ## 기능
 
 - 일정 추가 버튼을 누르면 새로운 일정 폼 실행
 - 새로운 일정 폼에 일정 정보를 입력해서 새로운 일정 생성
-- 달력의 날짜를 눌러서 특정 날짜의 일정을 조회 가능
-- 선택한 날짜에 몇 개의 일정이 있는지 확인 가능
-- 일정을 SQLite 데이터베이스에 저장하거나 서버에 저장 가능
+- 일정을 SQLite 데이터베이스에 저장하거나 서버에 저장
+- 달력의 날짜를 눌러서 특정 날짜의 일정을 조회
+- 선택한 날짜에 몇 개의 일정이 있는지 확인
+- 일정을 오른쪽에서 왼쪽으로 밀어서 삭제
