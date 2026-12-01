@@ -20,17 +20,20 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;   // 키보드 높이
+
     return Form(
       key: formKey,
       child: SafeArea(
         child: Container(
           color: Colors.white,
-          height: MediaQuery.of(context).size.height / 2,
+          height: MediaQuery.of(context).size.height / 2 + bottomInset,   //  화면 반 높이에 키보드 높이 추가
           child: Padding(
-            padding: const EdgeInsets.only(
-              top: 8,
+            padding: EdgeInsets.only(
               left: 8,
               right: 8,
+              top: 8,
+              bottom: bottomInset,   // 패딩에 키보드 높이 추가해서 위젯이 전반적으로 상승
             ),
             child: Column(
               children: [
@@ -77,8 +80,18 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: PRIMARY_COLOR,   // 버튼 배경색
                       foregroundColor: Colors.white,   // 버튼 글자색
+                      elevation: 0,   // 그림자를 빼서 플랫하고 모던한 느낌
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.0),   // 입력창과 동일한 12.0 둥근 모서리
+                      ),
                     ),
-                    child: Text('Save'),
+                    child: Text(
+                      'Save',
+                      style: TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
               ],

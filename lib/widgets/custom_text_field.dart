@@ -22,7 +22,15 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 세로로 텍스트와 텍스트 필드 배치
+    // 공통 테두리 스타일 정의
+    final baseBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.0),   // 둥근 모서리
+      borderSide: BorderSide(
+        color: Colors.grey.shade200,   // 평소엔 아주 연한 테두리
+        width: 1.0,
+      ),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -30,33 +38,65 @@ class CustomTextField extends StatelessWidget {
           label,
           style: TextStyle(
             color: PRIMARY_COLOR,
-            fontWeight: FontWeight.w600,
+            fontSize: 13.0,
+            fontWeight: FontWeight.w700,
           ),
         ),
+        const SizedBox(height: 6.0),   // 라벨과 입력창 사이 여백 추가
         Expanded(
           flex: isTime ? 0 : 1,
-          // 폼 안에서 텍스트 필드를 쓸 때 사용 (여러 개의 텍스트 필드를 제어할 목적)
           child: TextFormField(
             onSaved: onSaved,
             validator: validator,
             initialValue: initialValue,
-            cursorColor: Colors.grey,   // 커서 색상 변경
-            expands: !isTime,   // 시간 관련 텍스트 필드는 세로 공간 최대로 확장
-            // 시간 관련 텍스트 필드일 경우 기본 숫자 키보드
-            // 그 외 텍스트 필드일 경우 일반 글자 키보드 
+            cursorColor: PRIMARY_COLOR,   // 커서도 메인 컬러로 통일
+            expands: !isTime,
+            // Content(여러 줄)일 때 글자가 상단부터 시작하도록 정렬
+            textAlignVertical: isTime ? TextAlignVertical.center : TextAlignVertical.top,
             keyboardType: isTime ? TextInputType.number : TextInputType.multiline,
-            maxLines: isTime ? 1 : null,   // 시간 관련 텍스트 필드가 아니면 한 줄 이상 작성 가능
-            // 시간 관련 텍스트 필드는 숫자만 입력하도록 제한
+            maxLines: isTime ? 1 : null,
             inputFormatters: isTime
-              ? [
-                  FilteringTextInputFormatter.digitsOnly,
-                ]
-              : [],
+                ? [
+                    FilteringTextInputFormatter.digitsOnly,
+                  ]
+                : [],
+            style: const TextStyle(
+              fontSize: 15.0,
+              color: Colors.black87,
+            ),
             decoration: InputDecoration(
-              border: InputBorder.none,   // 테두리 삭제
-              filled: true,   // 배경색을 지정하겠다는 선언
-              fillColor: Colors.grey[300],   // 배경색
-              suffixText: isTime ? "o'clock" : null,   // 내용 관련 텍스트 필드는 "o'clock" 접미사 추가
+              filled: true,
+              fillColor: const Color(0xFFF5F6F8),   // 연회색 배경
+              // 내부 여백을 넉넉하게 주어 답답함 해소
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14.0,
+                vertical: 12.0,
+              ),
+              hintText: isTime ? '0 ~ 24' : 'Please enter the content!',
+              hintStyle: TextStyle(
+                color: Colors.grey.shade400,
+                fontSize: 14.0,
+              ),
+              suffixText: isTime ? "o'clock" : null,
+              suffixStyle: TextStyle(
+                color: Colors.grey.shade600,
+                fontWeight: FontWeight.w600,
+              ),
+              // 상태별 테두리 스타일
+              border: baseBorder,
+              enabledBorder: baseBorder,
+              focusedBorder: baseBorder.copyWith(
+                borderSide: BorderSide(
+                  color: PRIMARY_COLOR,   // 터치(포커스) 시 메인 컬러 테두리 강조
+                  width: 1.5,
+                ),
+              ),
+              errorBorder: baseBorder.copyWith(
+                borderSide: const BorderSide(
+                  color: Colors.redAccent,
+                  width: 1.0,
+                ),
+              ),
             ),
           ),
         ),
