@@ -1,16 +1,20 @@
 import 'package:intl/intl.dart';   // DateFormat 사용
 
-// DateTime now = DateTime.now();
-// final monthLong = DateFormat('MMMM', 'en_US').format(now);   // 월을 영어 전체 이름으로 표시 (예: November)
-// String monthShort = DateFormat('MMM', 'en_US').format(now);   // 월을 영어 약자로 표시 (예: Nov)
-// String monthLong = DateFormat('MMMM', 'en_US').format(now);   // 월을 영어 전체 이름으로 표시 (예: November)
-// String fullDate = DateFormat.yMMMd('en_US').format(now);   // 연, 월, 일을 영어 형식으로 표시 (예: Nov 17, 2026)
+// DateTime date = DateTime.now();
+
+// final monthLong = DateFormat('MMMM', 'en_US').format(date);   // 월을 영어 전체 이름으로 표시 (예: November)
+// String monthShort = DateFormat('MMM', 'en_US').format(date);   // 월을 영어 약자로 표시 (예: Nov)
+// String monthLong = DateFormat('MMMM', 'en_US').format(date);   // 월을 영어 전체 이름으로 표시 (예: November)
+// String fullDate = DateFormat.yMMMd('en_US').format(date);   // 연, 월, 일을 영어 형식으로 표시 (예: Nov 17, 2026)
+
+// String krFormatted1 = DateFormat('y년 M월 d일', 'ko_KR').format(date);   // DateTime을 '2026년 12월 1일' 형태로 반환
+// String krFormatted2 = DateFormat('yyyy년 MM월 dd일', 'ko_KR').format(date);   // DateTime을 '2026년 12월 01일' 형태로 반환
 
 class DateFormatter {
   // 날짜 구분선용 (November 22, 2026)
   static String formatDividerDate(DateTime date) {
-    // return '${now.year}년 ${now.month}월 ${now.day}일';   // DateTime을 '2026년 11월 17일' 형태로 반환
-    // return '$monthLong ${now.day}, ${now.year}';   // DateTime을 'November 17, 2026' 형태로 반환
+    // return '${date.year}년 ${date.month}월 ${date.day}일';   // DateTime을 '2026년 11월 17일' 형태로 반환
+    // return '$monthLong ${date.day}, ${date.year}';   // DateTime을 'November 17, 2026' 형태로 반환
     return DateFormat('MMMM d, y', 'en_US').format(date);   // DateTime을 'November 17, 2026' 형태로 반환
   }
 

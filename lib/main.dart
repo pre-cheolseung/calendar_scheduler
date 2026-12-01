@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 
 import 'package:calendar_scheduler/screens/home_screen.dart';
 
-void main() {
+// import 'package:intl/date_symbol_data_local.dart';
+
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();   // 플러터 프레임워크가 앱을 실행할 준비가 될 때까지 대기
 
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);   // 화면 전체(Edge-to-Edge) 영역까지 앱이 그려지도록 설정
@@ -18,6 +20,8 @@ void main() {
     ),
   );
   // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);   // 상단 상태바 및 하단 내비게이션바 숨김
+
+  // await initializeDateFormatting();   // intl 패키지 초기화 (다국어화)
 
   runApp(
     MaterialApp(
