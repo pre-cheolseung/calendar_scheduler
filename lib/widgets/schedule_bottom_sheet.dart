@@ -27,17 +27,33 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
       child: SafeArea(
         bottom: false,   // Bottom overflowed 경고 방지
         child: Container(
-          color: Colors.white,
+          // color 대신 decoration으로 배경색과 상단 둥근 모서리 지정
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(20.0),
+            ),
+          ),
           height: MediaQuery.of(context).size.height / 2 + bottomInset,   //  화면 반 높이에 키보드 높이 추가
           child: Padding(
             padding: EdgeInsets.only(
-              left: 8,
-              right: 8,
-              top: 8,
-              bottom: bottomInset,   // 패딩에 키보드 높이 추가해서 위젯이 전반적으로 상승
+              left: 16.0,
+              right: 16.0,
+              top: 12.0,
+              bottom: bottomInset + 8.0,   // 패딩에 키보드 높이 추가해서 위젯이 전반적으로 상승
             ),
             child: Column(
               children: [
+                // 드래그 핸들 바(손잡이)
+                Container(
+                  width: 40.0,
+                  height: 4.0,
+                  margin: const EdgeInsets.only(bottom: 16.0),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2.0),
+                  ),
+                ),
                 Row(
                   children: [
                     Expanded(
@@ -121,7 +137,7 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
     final number = int.tryParse(val);
 
     if (number == null || number < 0 || number > 24) {
-      return 'Please enter a number between 0 and 24!';
+      return 'Please enter 0 ~ 24!';
     }
 
     return null;
