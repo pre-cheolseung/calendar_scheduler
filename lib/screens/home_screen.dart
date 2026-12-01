@@ -59,10 +59,16 @@ class _HomeScreenState extends State<HomeScreen> {
               onDaySelected: onDaySelected,   // 날짜가 선택될 때마다 실행할 함수
             ),
             const SizedBox(height: 8.0),
-            // 선택 날짜와 해당되는 일정을 보여주는 위젯
-            TodayBanner(
-              selectedDate: selectedDate,
-              count: 0,
+            // 일정을 Stream으로 수신
+            StreamBuilder(
+              stream: GetIt.I<LocalDatabase>().watchSchedules(selectedDate),
+              builder: (context, snapshot) {
+                // 선택 날짜와 해당되는 일정을 보여주는 위젯
+                return TodayBanner(
+                  selectedDate: selectedDate,
+                  count: snapshot.data?.length ?? 0,   // 일정 개수 입력
+                );
+              },
             ),
             const SizedBox(height: 8.0),
             // 남은 공간을 모두 차지해서 보여주는 일정 위젯
