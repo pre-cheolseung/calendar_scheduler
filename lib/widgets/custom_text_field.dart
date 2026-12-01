@@ -97,6 +97,13 @@ class CustomTextField extends StatelessWidget {
                   width: 1.0,
                 ),
               ),
+              // 에러 상태에서 포커스(터치)했을 때도 둥근 빨간 테두리 유지
+              focusedErrorBorder: baseBorder.copyWith(
+                borderSide: const BorderSide(
+                  color: Colors.redAccent,
+                  width: 1.5,
+                ),
+              ),
             ),
           ),
         ),

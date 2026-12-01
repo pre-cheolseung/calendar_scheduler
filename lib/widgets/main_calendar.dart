@@ -9,13 +9,22 @@ class MainCalendar extends StatelessWidget {
   final DateTime selectedDate;   // 선택된 날짜
   final OnDaySelected onDaySelected;   // 날짜 선택 시 실행할 함수
 
-  const MainCalendar({
+  const MainCalendar({super.key, 
     required this.selectedDate,
     required this.onDaySelected,
   });
 
   @override
   Widget build(BuildContext context) {
+    final defaultBoxDecoration = BoxDecoration(
+      borderRadius: BorderRadius.circular(6.0),
+      color: LIGHT_GREY_COLOR,
+    );
+    final defaultTextStyle = TextStyle(
+      color: DARK_GREY_COLOR,
+      fontWeight: FontWeight.w600,
+    );
+
     return TableCalendar(
       // locale: 'ko_kr',   // 한국어로 언어 변경
       onDaySelected: onDaySelected,
@@ -24,7 +33,7 @@ class MainCalendar extends StatelessWidget {
         date.year == selectedDate.year &&
         date.month == selectedDate.month &&
         date.day == selectedDate.day,
-      focusedDay: DateTime.now(),   // 화면에 보여지는 날
+      focusedDay: selectedDate,   // 화면에 보여지는 날
       firstDay: DateTime(1800, 1, 1),   // 첫째 날
       lastDay: DateTime(3000, 1 ,1),   // 마지막 날
       // 달력 최상단 스타일
@@ -39,16 +48,8 @@ class MainCalendar extends StatelessWidget {
       ),
       calendarStyle: CalendarStyle(
         isTodayHighlighted: false,
-        // 기본 날짜
-        defaultDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(6.0),
-          color: LIGHT_GREY_COLOR,
-        ),
-        // 주말 날짜
-        weekendDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(6.0),
-          color: LIGHT_GREY_COLOR,
-        ),
+        defaultDecoration: defaultBoxDecoration,   // 기본 날짜
+        weekendDecoration: defaultBoxDecoration,   // 주말 날짜
         // 선택된 날짜
         selectedDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(6.0),
@@ -57,20 +58,11 @@ class MainCalendar extends StatelessWidget {
             width: 1.0,
           ),
         ),
-        // 기본 글꼴
-        defaultTextStyle: TextStyle(
-          color: DART_GREY_COLOR,
-          fontWeight: FontWeight.w600,
-        ),
-        // 주말 글꼴
-        weekendTextStyle: TextStyle(
-          color: DART_GREY_COLOR,
-          fontWeight: FontWeight.w600,
-        ),
+        defaultTextStyle: defaultTextStyle,   // 기본 글꼴
+        weekendTextStyle: defaultTextStyle,   // 주말 글꼴
         // 선택된 날짜
-        selectedTextStyle: TextStyle(
-          color: DART_GREY_COLOR,
-          fontWeight: FontWeight.w600,
+        selectedTextStyle: defaultTextStyle.copyWith(
+          color: PRIMARY_COLOR,   // 선택된 날짜 글자색만 강조
         ),
       ),
     );

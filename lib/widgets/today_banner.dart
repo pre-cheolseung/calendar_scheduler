@@ -9,11 +9,11 @@ class TodayBanner extends StatelessWidget {
   final int count;   // 일정 개수
 
   const TodayBanner({
-    Key? key,
+    super.key,
 
     required this.selectedDate,
     required this.count,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class TodayBanner extends StatelessWidget {
     return Container(
       color: PRIMARY_COLOR,
       child: Padding(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: 16.0,
           vertical: 8.0,
         ),

@@ -43,7 +43,6 @@ class ScheduleCard extends StatelessWidget {
               _Content(
                 content: content,
               ),
-              const SizedBox(width: 16.0),
             ],
           ),
         ),
@@ -105,8 +104,11 @@ class _Content extends StatelessWidget {
   Widget build(BuildContext context) {
     // 최대한 넓게 확장
     return Expanded(
-      child: Text(
-        content,
+      child: Align(
+        alignment: Alignment.centerLeft,   // 세로 중앙 + 왼쪽 정렬 
+        child: Text(
+          content,
+        ),
       ),
     );
   }

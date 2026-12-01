@@ -25,6 +25,7 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
     return Form(
       key: formKey,
       child: SafeArea(
+        bottom: false,   // Bottom overflowed 경고 방지
         child: Container(
           color: Colors.white,
           height: MediaQuery.of(context).size.height / 2 + bottomInset,   //  화면 반 높이에 키보드 높이 추가
@@ -103,24 +104,34 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
   }
 
   void onSavePressed() {
+    if (formKey.currentState != null && formKey.currentState!.validate()) {
+      formKey.currentState!.save();
 
-  }
-}
+      // TODO: DB 저장 로직
 
-String? timeValidator(String? val) {
-  if (val == null || val.isEmpty) {
-    return 'Please enter the value!';
+      Navigator.of(context).pop();
+    }
   }
-  final number = int.tryParse(val);
-  if (number == null || number < 0 || number > 24) {
-    return 'Please enter a number between 0 and 24!';
-  }
-  return null;
-}
 
-String? contentValidator(String? val) {
-  if (val == null || val.isEmpty) {
-    return 'Please enter the content!';
+  String? timeValidator(String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Please enter the value!';
+    }
+
+    final number = int.tryParse(val);
+
+    if (number == null || number < 0 || number > 24) {
+      return 'Please enter a number between 0 and 24!';
+    }
+
+    return null;
   }
-  return null;
+
+  String? contentValidator(String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Please enter the content!';
+    }
+
+    return null;
+  }
 }
