@@ -86,7 +86,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemCount: snapshot.data!.length,   // 리스트에 입력할 값들의 개수
                     itemBuilder: (context, index) {
                       final schedule = snapshot.data![index];   // 현재 index에 해당되는 일정
-                      // 좌우로 패딩을 추가해서 UI 개선
                       return Dismissible(
                         key: ObjectKey(schedule.id),   // 유니크한 키 값
                         direction: DismissDirection.endToStart,   // 밀기 방향 (오른쪽에서 왼쪽)
